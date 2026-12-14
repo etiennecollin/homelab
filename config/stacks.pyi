@@ -18,6 +18,7 @@ __all__ = [
     "pihole_config",
     "redbot_config",
     "stirling_pdf_config",
+    "strata_config",
     "traefik_config",
     "unifi_voucher_manager_config",
     "vaultwarden_config",
@@ -40,6 +41,7 @@ peanut_monitor_config: StackConfig
 pihole_config: StackConfig
 redbot_config: StackConfig
 stirling_pdf_config: StackConfig
+strata_config: StackConfig
 traefik_config: StackConfig
 unifi_voucher_manager_config: StackConfig
 vaultwarden_config: StackConfig

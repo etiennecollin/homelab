@@ -19,6 +19,7 @@ from .peanut_monitor import PEANUT_MONITOR
 from .pihole import PIHOLE
 from .redbot import REDBOT
 from .stirling_pdf import STIRLING_PDF
+from .strata import STRATA
 from .traefik import TRAEFIK
 from .unifi_voucher_manager import UNIFI_VOUCHER_MANAGER
 from .vaultwarden import VAULTWARDEN
@@ -41,6 +42,7 @@ peanut_monitor = Stack(PEANUT_MONITOR, peanut_monitor_config)
 pihole = Stack(PIHOLE, pihole_config)
 redbot = Stack(REDBOT, redbot_config)
 stirling_pdf = Stack(STIRLING_PDF)
+strata = Stack(STRATA, strata_config)
 traefik = Stack(TRAEFIK, traefik_config)
 unifi_voucher_manager = Stack(UNIFI_VOUCHER_MANAGER, unifi_voucher_manager_config)
 vaultwarden = Stack(VAULTWARDEN, vaultwarden_config)

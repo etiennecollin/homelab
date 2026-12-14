@@ -1,6 +1,6 @@
 ---
 # For configuration options and examples, please see:
-# https://gethomepage.dev/latest/configs/services
+# https://gethomepage.dev/configs/services/
 
 - Services:
   - Auth:
@@ -63,6 +63,11 @@
       href: "https://pve.{{HOMEPAGE_VAR_DOMAIN}}/"
       description: "Proxmox"
       siteMonitor: "https://pve.{{HOMEPAGE_VAR_DOMAIN}}/"
+  - Strata:
+      icon: "opencode.svg"
+      href: "https://strata.{{HOMEPAGE_VAR_DOMAIN}}/"
+      description: "Strata"
+      siteMonitor: "https://strata.{{HOMEPAGE_VAR_DOMAIN}}/"
   - Traefik:
       icon: "traefik.svg"
       href: "https://traefik.{{HOMEPAGE_VAR_DOMAIN}}/"
