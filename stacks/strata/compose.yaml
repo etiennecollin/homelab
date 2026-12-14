@@ -1,0 +1,48 @@
+---
+services:
+  strata:
+    container_name: "strata"
+    image: "ghcr.io/niko1221/strata:0.2.29-cuda13"
+    restart: "unless-stopped"
+    env_file:
+      - "stack.env"
+    environment:
+      FAMILY: "qwen4-35b-a3b"
+      MODEL: "Balanced"
+      CONTEXT: "256k"
+      PARALLEL: "1"
+      VISION: "cpu"
+      KV: "int8"
+      TUNE: "quick"
+      TUNE_ALLOW_SMALL: "1"
+      DRAFTING: "auto"
+    volumes:
+      - "strata-data:/data"
+      - "strata-components:/opt/strata/components"
+    networks:
+      - "proxy"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.strata.rule=Host(`strata.${DOMAIN}`)"
+      - "traefik.http.services.strata.loadbalancer.server.port=8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: "nvidia"
+              count: "all"
+              capabilities: ["gpu"]
+    ulimits:
+      memlock:
+        soft: "-1"
+        hard: "-1"
+    shm_size: "2gb"
+    stop_grace_period: "2m"
+
+volumes:
+  strata-data:
+  strata-components:
+
+networks:
+  proxy:
+    external: "true"
