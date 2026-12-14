@@ -1,3 +1,4 @@
+---
 services:
   copyparty:
     image: "copyparty/iv:1.20.20"
