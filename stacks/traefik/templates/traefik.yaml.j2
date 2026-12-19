@@ -21,6 +21,7 @@ certificatesResolvers:
           disableChecks: "true"
           # requireAllRNS: "true"
         resolvers:
+          - "{{ MAIN_DNS }}:53"
           - "1.1.1.1:53"
           - "1.0.0.1:53"
           - "8.8.8.8:53"
@@ -46,7 +47,15 @@ entryPoints:
     http3:
       advertisedPort: "443"
     http:
-      aliasHeadersStrategy: "keep"
+      aliasHeadersStrategy: "delete"
+      encodedCharacters:
+        allowEncodedSlash: "false"
+        allowEncodedBackSlash: "false"
+        allowEncodedNullCharacter: "false"
+        allowEncodedSemicolon: "true"
+        allowEncodedPercent: "true"
+        allowEncodedQuestionMark: "true"
+        allowEncodedHash: "true"
       middlewares:
         - "default@file"
       tls:
@@ -62,6 +71,15 @@ entryPoints:
   web:
     address: ":80"
     http:
+      aliasHeadersStrategy: "delete"
+      encodedCharacters:
+        allowEncodedSlash: "false"
+        allowEncodedBackSlash: "false"
+        allowEncodedNullCharacter: "false"
+        allowEncodedSemicolon: "true"
+        allowEncodedPercent: "true"
+        allowEncodedQuestionMark: "true"
+        allowEncodedHash: "true"
       redirections:
         entryPoint:
           to: "websecure"
@@ -86,3 +104,9 @@ providers:
 
 serversTransport:
   insecureSkipVerify: "true"
+  minVersion: "VersionTLS13"
+  # Communications between proxy and service. Some of our services do not support these curve preferences.
+  # curvePreferences:
+  #   - "X25519MLKEM768"
+  #   - "SecP256r1MLKEM768"
+  #   - "SecP384r1MLKEM1024"
